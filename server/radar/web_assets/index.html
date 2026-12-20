@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>讲座雷达 · 工作站</title>
+  <link rel="stylesheet" href="/management.css">
+  <script src="/management.js" defer></script>
+</head>
+<body>
+  <header><div class="shell masthead"><h1>讲座雷达</h1><p>工作站</p></div></header>
+  <main class="shell">
+    <form id="login" class="panel login">
+      <label for="token">管理访问令牌</label>
+      <div class="line"><input id="token" type="password" autocomplete="off" required><button>连接</button></div>
+    </form>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <div id="console" hidden>
+      <nav aria-label="管理区">
+        <a href="#refresh">刷新</a><a href="#catalog">讲座</a><a href="#files">资料</a><a href="#sources">来源和备份</a>
+      </nav>
+      <div class="layout">
+        <section id="refresh" class="panel">
+          <h2>刷新</h2><p id="refresh-status"></p>
+          <div class="line"><button id="run">立即刷新</button><button id="supplement" class="light">补充刷新</button></div>
+          <form id="schedule">
+            <div class="line"><label for="weekday">每周</label><select id="weekday">
+              <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option>
+              <option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option>
+            </select><label for="clock">北京时间</label><input id="clock" type="time" required></div>
+            <div class="line"><label><input id="enabled" type="checkbox"> 启用每周刷新</label><button class="light">保存</button></div>
+          </form>
+        </section>
+        <section id="sources" class="panel">
+          <h2>来源和备份</h2><p id="backup"></p><ul id="source-list" class="rows"></ul>
+        </section>
+        <section id="catalog" class="panel wide">
+          <div class="line between"><h2>讲座</h2><select id="window" aria-label="讲座时间窗口">
+            <option value="next_week">下周</option><option value="current_week">本周</option><option value="future_30d">未来 30 天</option>
+          </select></div>
+          <ul id="lectures" class="rows"></ul>
+          <button id="lectures-more" class="light" hidden>更多讲座</button>
+          <details><summary id="pending-label">待核验</summary><ul id="pending" class="rows"></ul>
+            <button id="pending-more" class="light" hidden>更多待核验公告</button>
+          </details>
+        </section>
+        <section id="files" class="panel wide">
+          <div class="line between"><h2>资料</h2><button id="scan" class="light">扫描 Files 和 Inbox</button></div>
+          <form id="file-search" class="line"><label for="q">查找资料</label><input id="q" type="search"><button class="light">查找</button></form>
+          <ul id="files-list" class="rows"></ul>
+          <button id="files-more" class="light" hidden>更多资料</button>
+          <form id="upload" class="line">
+            <label for="file">上传至当前目录</label><input id="file" type="file" required><button>上传</button>
+          </form>
+          <p id="selected-file"></p>
+          <form id="association-search" class="line" hidden>
+            <label for="lecture-q">查历史讲座</label><input id="lecture-q" type="search"><button class="light">查找</button>
+          </form>
+          <form id="association" class="line" hidden>
+            <label for="link-lecture">关联讲座</label><select id="link-lecture"></select>
+            <button class="light" name="link" value="true">关联</button><button class="light" name="link" value="false">取消关联</button>
+          </form>
+          <details><summary id="inbox-label">公告收件箱</summary><ul id="inbox" class="rows"></ul>
+            <button id="inbox-more" class="light" hidden>更多收件</button>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

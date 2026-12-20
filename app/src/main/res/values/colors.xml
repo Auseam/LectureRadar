@@ -1,0 +1,14 @@
+<resources>
+    <color name="surface">#F4F6FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#101828</color>
+    <color name="muted">#475569</color>
+    <color name="accent">#214FD4</color>
+    <color name="wash">#EBF1FF</color>
+    <color name="border">#DCE3EF</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="warning">#85450B</color>
+    <color name="warning_surface">#FFF1DC</color>
+    <color name="control_border">#74839B</color>
+    <color name="focus">#214FD4</color>
+</resources>

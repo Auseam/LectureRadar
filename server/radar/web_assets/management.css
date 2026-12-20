@@ -1,0 +1,38 @@
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#142534;background:#eef2f3;font-size:16px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#163541;color:#fff}
+.shell{width:min(1040px,calc(100% - 36px));margin:auto}
+.masthead{min-height:104px;display:flex;align-items:baseline;padding-top:27px;gap:18px}
+h1{margin:0;font-size:30px;letter-spacing:.06em}
+.masthead p{color:#d4e8ed;margin:0}
+h2{margin:0 0 12px;font-size:20px}
+main{padding:22px 0 50px}
+nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin:0 0 18px}
+a{color:#08596e;text-underline-offset:3px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:#fff;border:1px solid #cfdade;border-radius:12px;padding:20px;min-width:0;scroll-margin:16px}
+.login{max-width:520px}
+.login label{display:block;margin-bottom:10px}
+.wide{grid-column:1/-1}
+.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.line input[type="search"],#token{flex:1;min-width:9rem}
+button,select,input:not([type="checkbox"]){font:inherit;min-height:44px;padding:7px 11px;border:1px solid #54717d;border-radius:7px;background:#fbfdff;color:#142534}
+button{background:#176175;color:white;border-color:#176175;font-weight:600;cursor:pointer}
+button.light{background:#f1f7f7;color:#144f60}
+button[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #216ae3;outline-offset:3px}
+#schedule,#upload{border-top:1px solid #e1e9ec;margin-top:17px;padding-top:14px}
+#schedule .line+.line{margin-top:8px}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{padding:10px 0;border-bottom:1px solid #e3ebee;overflow-wrap:anywhere}
+.rows li:last-child{border-bottom:0}
+.rows small{display:block;margin-top:4px;color:#4b616c}
+.rows button{margin-right:6px}
+.notice{min-height:1.3em;color:#324e5c}
+.notice[data-kind="error"]{color:#973713}
+details{margin-top:16px;border-top:1px solid #dde7e9;padding-top:12px}
+summary{cursor:pointer;min-height:44px;display:list-item;padding-top:8px;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.masthead{min-height:84px;padding-top:21px}.panel{padding:16px}.shell{width:calc(100% - 24px)}}

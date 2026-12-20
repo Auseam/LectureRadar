@@ -1,0 +1,12 @@
+private/
+**/Database/
+**/Files/
+**/Reports/
+**/Inbox/
+**/Backups/
+credentials*.json
+events*.json
+*.sqlite*
+*.db*
+.venv/
+__pycache__/

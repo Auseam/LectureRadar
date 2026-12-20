@@ -1,0 +1,43 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+def suggestedServer = providers.gradleProperty('lectureRadarDefaultServer').getOrElse('').trim()
+if (suggestedServer) {
+    def uri = new java.net.URI(suggestedServer)
+    if (uri.scheme != 'https' || !uri.host || uri.userInfo || uri.query || uri.fragment ||
+            !(uri.path in ['', '/']) || !(uri.port == -1 || uri.port in 1..65535)) {
+        throw new GradleException('lectureRadarDefaultServer must be an HTTPS origin without credentials')
+    }
+    suggestedServer = suggestedServer.replaceFirst('/$', '')
+}
+android {
+    namespace 'io.github.auseam.lectureradar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.github.auseam.lectureradar'
+        minSdk 26
+        targetSdk 34
+        versionCode 8
+        versionName '0.1.0'
+        buildConfigField 'String', 'LECTURE_RADAR_DEFAULT_SERVER', groovy.json.JsonOutput.toJson(suggestedServer)
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildFeatures { buildConfig true }
+    testOptions.unitTests.includeAndroidResources = true
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions.jvmTarget = '1.8'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+dependencies {
+    implementation 'androidx.core:core:1.9.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation "org.robolectric:robolectric:$robolectricVersion"
+    testImplementation "androidx.test:core:$coreVersion"
+    androidTestImplementation "androidx.test:runner:$runnerVersion"
+    androidTestImplementation "androidx.test.ext:junit:$extJUnitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$espressoVersion"
+}
