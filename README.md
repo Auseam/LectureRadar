@@ -1,6 +1,39 @@
 # 讲座雷达 · LectureRadar
 
-在 Android 上查看本周、下周和未来三十天的讲座，按兴趣筛选，确认后加入日历。自托管 Python 服务负责保存历史版本、定时刷新和同步。兴趣反馈由手机本地处理。
+[English](README.en.md) · Android 8+ · 简体中文界面
+
+按本周、下周或未来三十天浏览讲座。标记感兴趣的活动，核对时间地点后再加入日历。
+
+**[下载 v0.1.0 APK](https://github.com/Auseam/LectureRadar/releases/download/v0.1.0/LectureRadar-v0.1.0.apk)** · [版本说明](https://github.com/Auseam/LectureRadar/releases/tag/v0.1.0) · [校验文件](https://github.com/Auseam/LectureRadar/releases/download/v0.1.0/SHA256SUMS.txt)
+
+**同步讲座需要自托管服务。** APK 不附带服务器、真实讲座或登录凭证。
+
+<p>
+  <img src="docs/screenshots/home.png" alt="未连接时的讲座主页" width="288">
+  <img src="docs/screenshots/connect.png" alt="连接设置，地址为示例" width="288">
+</p>
+
+未连接时的讲座主页 · 连接设置，地址为示例
+
+## 安装与首次使用
+
+用手机打开上方 APK 链接，下载后点开文件安装。如果 Android 提示，请仅为本次使用的下载应用授权，安装完成后可关闭该权限。确认文件名是 `LectureRadar-v0.1.0.apk`。
+
+安装后先按项目指南搭建自己的 Python 服务，再在连接设置中填写可信的 HTTPS 根地址和设备凭证。选择「仅同步已有数据」读取日程。
+
+<details>
+<summary>核验下载文件和签名证书</summary>
+
+本项目使用独立发布签名。若同包名的本地构建签名不同，请先保留原有数据，避免直接卸载。
+
+- APK SHA-256  `6e93dd0d920d5362abfc6c7e71fe20dbee5a4715a6c2aa81fa21d5a89dbf9593`
+- 签名证书 SHA-256  `289248fe8e96da99e1bec8d5a3841733471df940b98d4d7667e5524883e9183c`
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 .\LectureRadar-v0.1.0.apk
+~~~
+
+</details>
 
 ## 先用模拟数据试运行
 
@@ -18,7 +51,7 @@ python -m radar.runtime --root private/data --credentials private/credentials.js
 
 ## 连接 Android
 
-1. 在仓库根目录使用 JDK 17 或 21、Android SDK 34，运行 `./gradlew :app:testDebugUnitTest :app:assembleDebug`。Windows 用 `.\gradlew.bat`。安装 `app/build/outputs/apk/debug/app-debug.apk`，最低 Android 8。
+1. 安装上方 APK。电脑用于演示的回环地址在手机上指向手机自身，不能直接用作服务地址。
 2. 在自己的受控网络中用具有可信证书的 HTTPS 反向代理转发到回环端口。只允许自己的设备访问。使用 Tailscale 时，可用其私网 HTTPS 服务，客户端对受支持的私网域名提供连接辅助。
 3. 在手机上打开连接设置，输入 HTTPS 根地址和设备凭证。「仅同步已有数据」读取已有结果，「刷新」重新导入活动文件。日历和通知权限按需授权。
 
@@ -38,6 +71,10 @@ python -m radar.runtime --root private/production/data --credentials private/pro
 - 运行目录包含设备凭证摘要、日程、同步状态、资料与备份。服务的定期备份只覆盖数据目录内的部分内容。活动清单和凭证文件需另行妥善备份。请将整个 `server/private/` 保持私密。不要把该目录作为仓库或静态网站发布。
 - 服务按单用户设计。持有设备凭证的客户端可以读取活动和共享资料、触发刷新、更改定时刷新设置、提交线索。仅放入有意共享的文件。演示资料目录是 `private/data/Files/`，正式资料目录是 `private/production/data/Files/`。不要把服务直接暴露在公网。
 - 公开版保留客户端、API、历史与同步逻辑，采集入口改用本地 JSON。未附带具体学校的采集配置、真实公告、学习资料、日历或任何可用凭证。
+
+## 从源码构建
+
+使用 JDK 17 或 21、Android SDK 34，在仓库根目录运行 `./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease`。Windows 使用 `.\gradlew.bat`。默认版本没有预设服务器。
 
 ## 许可
 
